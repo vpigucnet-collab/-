@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Приглашение на свадьбу</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    h1 {
+      font-size: 2em;
+    }
+    .date {
+      text-align: center;
+      font-size: 1.2em;
+      margin-bottom: 20px;
+      color: #555;
+    }
+    section {
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    input[type="text"],
+    select,
+    textarea {
+      margin-bottom: 15px;
+      padding: 10px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 12px;
+      font-size: 1em;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #confirmationMessage {
+      margin-top: 20px;
+      text-align: center;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Приглашение на свадьбу</h1>
+    <div class="date">Дата свадьбы: 12 июня 2026 года</div>
+  </header>
+
+  <section>
+    <h2>Тайминги мероприятия</h2>
+    <ul>
+      <li><strong>12:00</strong> — Регистрация гостей</li>
+      <li><strong>13:00</strong> — Торжественная церемония</li>
+      <li><strong>14:00</strong> — Банкет и поздравления</li>
+      <li><strong>16:00</strong> — Танцы и развлечения</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Подтвердите участие</h2>
+    <form id="rsvpForm" action="https://formspree.io/f/xgolvzqk" method="POST">
+      <input type="text" name="name" placeholder="Ваше имя" required />
+      <select name="attendance" required>
+        <option value="">Выберите вариант</option>
+        <option value="Примут участие">Примут участие</option>
+        <option value="Не смогут прийти">Не смогут прийти</option>
+      </select>
+      <textarea name="message" rows="4" placeholder="Дополнительные пожелания"></textarea>
+      <button type="submit">Отправить подтверждение</button>
+    </form>
+    <div id="confirmationMessage"></div>
+  </section>
+
+  <script>
+    document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = this;
+      const formData = new FormData(form);
+
+      fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      }).then(response => {
+        if (response.ok) {
+          document.getElementById('confirmationMessage').innerHTML = 'Спасибо! Ваша заявка отправлена.';
+          form.reset();
+        } else {
+          response.json().then(data => {
+            if (Object.hasOwn(data, 'errors')) {
+              document.getElementById('confirmationMessage').innerHTML = 'Ошибка при отправке. Попробуйте еще раз.';
+            }
+          });
+        }
+      }).catch(error => {
+        document.getElementById('confirmationMessage').innerHTML = 'Ошибка сети. Попробуйте позже.';
+      });
+    });
+  </script>
+</body>
+</html>
